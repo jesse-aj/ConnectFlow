@@ -18,7 +18,7 @@ export default async function LoginPage({
         <div className="pointer-events-none absolute bottom-5 left-6 h-6 w-6 bg-gold" />
         <div className="relative mx-auto max-w-md">
           <ClubMark size={56} />
-          <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.25em] text-white/75">Rotoract UENR</p>
+          <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.25em] text-white/75">Rotaract UENR</p>
           <h1 className="mt-1 text-4xl font-extrabold tracking-tight">ConnectFlow</h1>
           <p className="mt-2 text-white/85">Never let a new face slip away.</p>
         </div>
