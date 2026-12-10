@@ -68,6 +68,8 @@ export default async function ContactPage({
           </div>
         </section>
 
+        <DeleteContactForm contactId={contact.id} name={contact.full_name} />
+
         {openFollowUp && (
           <section className="space-y-3 border-l-4 border-blue-600 bg-white p-4 shadow-sm ring-1 ring-blue-100">
             <h2 className="text-sm font-bold uppercase tracking-wide text-blue-800">
@@ -139,7 +141,6 @@ export default async function ContactPage({
           <button className="w-full bg-blue-700 p-3 font-bold text-white active:bg-blue-900">Save changes</button>
         </form>
 
-        <DeleteContactForm contactId={contact.id} name={contact.full_name} />
       </main>
 
       <BottomNav />
