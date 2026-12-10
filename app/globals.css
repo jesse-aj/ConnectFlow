@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/*
+  Brand palette, from the Rotary / Rotaract colour formulas.
+  The "blue" scale is Rotary Royal Blue (#17458f), so existing blue-* classes use the brand blue.
+*/
+@theme {
+  --color-blue-50: #f1f5fb;
+  --color-blue-100: #dfe8f5;
+  --color-blue-200: #bfd1ea;
+  --color-blue-300: #92b0dc;
+  --color-blue-400: #5b86c9;
+  --color-blue-500: #3366b0;
+  --color-blue-600: #245aa0;
+  --color-blue-700: #17458f; /* Rotary Royal Blue */
+  --color-blue-800: #113570;
+  --color-blue-900: #0c2751;
+
+  --color-cranberry: #d41367; /* Rotaract Cranberry */
+  --color-gold: #f7a81b; /* Rotary Gold */
+  --color-gold-dark: #a86b00; /* Gold, darkened for text on white */
+  --color-sky: #00a2e0; /* Sky Blue (Interact) */
+  --color-cardinal: #e02927; /* Cardinal (End Polio Now) */
+  --color-cardinal-dark: #b01e1c;
+  --color-turquoise: #00adbb;
+}
