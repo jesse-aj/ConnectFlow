@@ -42,6 +42,22 @@ export async function addContact(formData: FormData) {
   redirect(`/contacts/${data}?saved=1`);
 }
 
+export async function deleteContact(formData: FormData) {
+  const id = String(formData.get("id"));
+  const supabase = await createClient();
+
+  // Ask for the deleted row back: if the delete policy is missing, Supabase
+  // returns no error but removes nothing, so an empty result means failure.
+  const { data, error } = await supabase.from("contacts").delete().eq("id", id).select("id");
+  if (error || !data?.length) {
+    redirect(`/contacts/${id}?error=${encodeURIComponent("Could not delete this contact. Please try again.")}`);
+  }
+
+  revalidatePath("/");
+  revalidatePath("/contacts");
+  redirect("/contacts?deleted=1");
+}
+
 export async function updateContact(formData: FormData) {
   const id = String(formData.get("id"));
   const parsed = readContactForm(formData);

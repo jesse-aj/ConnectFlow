@@ -25,17 +25,16 @@ export async function proxy(request: NextRequest) {
     },
   );
 
-  // Refreshes the session cookie and tells us who is signed in.
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Refreshes the session cookie and checks the sign-in token (fast when asymmetric JWT keys are used).
+  const { data } = await supabase.auth.getClaims();
+  const signedIn = Boolean(data?.claims);
 
   const path = request.nextUrl.pathname;
   const isPublic =
     PUBLIC_PATHS.some((p) => path === p || path.startsWith(p + "/")) ||
     /\.(png|svg|ico|webp|jpg)$/.test(path);
 
-  if (!user && !isPublic) {
+  if (!signedIn && !isPublic) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.search = "";

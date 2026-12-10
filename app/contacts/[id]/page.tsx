@@ -6,6 +6,7 @@ import BottomNav from "@/components/BottomNav";
 import PageHeader from "@/components/PageHeader";
 import Notice from "@/components/Notice";
 import { confirmSent, updateContact } from "@/app/actions";
+import DeleteContactForm from "@/components/DeleteContactForm";
 import { getContact, getContactFollowUps, getTemplate } from "@/lib/data/queries";
 import { buildMessage, whatsappLink } from "@/lib/domain/message";
 import { formatDay } from "@/lib/domain/dates";
@@ -20,10 +21,13 @@ export default async function ContactPage({
   const { id } = await params;
   const { saved, updated, error } = await searchParams;
 
-  const contact = await getContact(id);
+  const [contact, history, template] = await Promise.all([
+    getContact(id),
+    getContactFollowUps(id),
+    getTemplate(),
+  ]);
   if (!contact) notFound();
 
-  const [history, template] = await Promise.all([getContactFollowUps(id), getTemplate()]);
   const openFollowUp = history.find((f) => f.status === "open");
   const message = buildMessage(template, contact.full_name);
   const initials = contact.full_name
@@ -134,6 +138,8 @@ export default async function ContactPage({
           </label>
           <button className="w-full bg-blue-700 p-3 font-bold text-white active:bg-blue-900">Save changes</button>
         </form>
+
+        <DeleteContactForm contactId={contact.id} name={contact.full_name} />
       </main>
 
       <BottomNav />

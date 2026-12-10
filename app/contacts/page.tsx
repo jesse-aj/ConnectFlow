@@ -4,6 +4,7 @@ import BottomNav from "@/components/BottomNav";
 import PageHeader from "@/components/PageHeader";
 import { getContacts } from "@/lib/data/queries";
 import { formatDay } from "@/lib/domain/dates";
+import Notice from "@/components/Notice";
 
 function initials(name: string): string {
   return name
@@ -17,9 +18,9 @@ function initials(name: string): string {
 export default async function ContactsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; deleted?: string }>;
 }) {
-  const { q = "" } = await searchParams;
+  const { q = "", deleted } = await searchParams;
   const contacts = await getContacts(q);
 
   return (
@@ -39,6 +40,7 @@ export default async function ContactsPage({
       />
 
       <main className="mx-auto max-w-md space-y-4 p-4 pb-28">
+        {deleted && <Notice tone="success">Contact deleted.</Notice>}
         <form className="relative">
           <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-blue-600" aria-hidden="true" />
           <input

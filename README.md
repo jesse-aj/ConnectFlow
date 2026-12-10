@@ -14,7 +14,7 @@ Stack: Next.js, Tailwind CSS, Supabase (Auth + PostgreSQL), deployed on Vercel.
 
 ### 1. Supabase
 1. Create a project at supabase.com.
-2. Open **SQL Editor**, paste the contents of `supabase/migrations/0001_init.sql`, and run it.
+2. Open **SQL Editor**, paste the contents of `supabase/migrations/0001_init.sql`, and run it. Then do the same with `supabase/migrations/0002_delete_contacts.sql`.
 3. **Authentication → Sign In / Providers → Email**: keep email enabled.
 4. **Authentication → Users → Add user**: create the leader's account with her email address.
 5. **Authentication → URL Configuration**:
@@ -37,7 +37,7 @@ npm test                       # unit tests for phone, dates, and messages
 
 ## Notes
 - Sign-in is by email link only. Signup is blocked for anyone who does not already have an account.
-- Contacts and follow-ups cannot be deleted from the app (no delete rules in the database).
+- A contact can be deleted from its page (asks for confirmation). Their follow-up history is removed with it.
 - Phone numbers are stored as `+233...`. Local numbers like `0244123456` are converted automatically.
 - "Opened in WhatsApp" only means the chat was opened. The app cannot know whether the message was sent or read.
 - Times use the Africa/Accra timezone (set in `lib/config.ts`).
